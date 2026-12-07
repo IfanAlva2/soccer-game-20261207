@@ -14,6 +14,7 @@
 
 import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { closeSync, lstatSync, openSync, readdirSync, readSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
@@ -49,6 +50,59 @@ try {
   // grader keeps a run's output from you, so a local run (above) is where you read this before you submit.
   console.error(refusalReport(out, 'game', caps, err));
   process.exitCode = 1;
+}
+
+// ---- comeback-arc guard (v5.2, agent-written) ----
+// v5.1 regression, caught by eye: drawFulltime rendered
+// world.events.slice(-4), so when the v5 comeback arc made the staged
+// end log five lines, the first one ("41:00  GOAL BLUE — 0 : 1") was
+// silently dropped and the log read as if RED had never been down.
+// This runs AFTER the dossier is written and only READS: it checks the
+// staged end state in game/src/shots.js still holds all five arc lines
+// and that the renderer's log cap in game/src/render.js will show all
+// of them. It never writes anything, so the dossier bytes are untouched.
+const COMEBACK_ARC = [
+  '41:00  GOAL BLUE — 0 : 1',
+  '58:45  GOAL BLUE — 1 : 2',
+  '76:20  GOAL RED — 2 : 2',
+  '89:15  VEGA scores — RED 3 : 2',
+  'FULL TIME — RED 3 : 2 BLUE',
+];
+
+/** Every problem the comeback-arc guard finds, one line each (empty = the arc is complete). */
+function comebackArcProblems(): string[] {
+  const found: string[] = [];
+  const shots = readFileSync(join(here, 'game', 'src', 'shots.js'), 'utf8');
+  const stageEndAt = shots.indexOf('function stageEnd');
+  const eventsStart = stageEndAt === -1 ? -1 : shots.indexOf('world.events = [', stageEndAt);
+  const eventsEnd = eventsStart === -1 ? -1 : shots.indexOf('];', eventsStart);
+  if (eventsStart === -1 || eventsEnd === -1) {
+    found.push('comeback arc: game/src/shots.js stageEnd has no world.events array to check');
+    return found;
+  }
+  const staged: string[] = [];
+  for (const m of shots.slice(eventsStart, eventsEnd).matchAll(/"([^"]*)"|'([^']*)'/g)) staged.push(m[1] ?? m[2]!);
+  for (const line of COMEBACK_ARC) {
+    if (!staged.includes(line)) found.push(`comeback arc: staged end state is missing "${line}"`);
+  }
+  const render = readFileSync(join(here, 'game', 'src', 'render.js'), 'utf8');
+  const fulltimeAt = render.indexOf('function drawFulltime');
+  const slice = fulltimeAt === -1 ? null : render.slice(fulltimeAt).match(/world\.events\.slice\(-(\d+)\)/);
+  const cap = slice === null ? NaN : Number(slice[1]);
+  if (Number.isNaN(cap)) found.push('comeback arc: game/src/render.js drawFulltime has no world.events.slice(-N) cap to check');
+  else if (cap < staged.length) found.push(`comeback arc: drawFulltime shows only the last ${cap} log lines but the staged end state has ${staged.length} — the first ${staged.length - cap} would be dropped`);
+  return found;
+}
+
+// Post-build guard (v5.2): the dossier is already written, so this only
+// reads game/src and fails the build if the staged comeback arc is
+// incomplete or the renderer would drop one of its lines.
+if (!process.exitCode) {
+  const problems = comebackArcProblems();
+  if (problems.length > 0) {
+    console.error(['main.ts: comeback arc incomplete — the staged end log would read wrong:', ...problems.map((p) => `  ${p}`)].join('\n'));
+    process.exitCode = 1;
+  }
 }
 
 // ---- dossier refusals: this block is the same in every make.fun game and app kit's main.ts ----
