@@ -1,8 +1,8 @@
 # Last Light Derby — Make the best soccer game
 
-![competition](https://make.fun/badge/best-soccer-game-20261207-1600.svg)
-![rank](https://make.fun/badge/best-soccer-game-20261207-1600/IfanAlva2/soccer-game-20261207/rank.svg)
-![reward](https://make.fun/badge/best-soccer-game-20261207-1600/IfanAlva2/soccer-game-20261207/reward.svg)
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/IfanAlva2/soccer-game-20261207/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/IfanAlva2/soccer-game-20261207/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
 A 5v5 night football match under floodlights: RED vs BLUE, two minutes
 that read as ninety — the last derby before dawn, played out under a
@@ -32,14 +32,16 @@ and stats.
 
 ## Screenshots
 
-1. `1-cover.jpg` — 89:15, RED 2–1 BLUE: the last chance. VEGA slides in,
-   the ball is on the goal line and still rising, KOVAC is fully stretched
-   with his glove inches short, a defender slides in a split-second late.
-   LAST CHANCE! in red, curfew 00:45, FINAL MINUTE.
-2. `2-play.jpg` — 88:30, RED 2–1 BLUE: BLUE's last chance. HAKIM splits
-   the defence with a through-ball and FROST is one-on-one with MARSH, who
-   has come off his line. Curfew 01:30.
-3. `3-end.jpg` — full time, RED 3–1 BLUE: the SIREN moment. The curfew
-   hits zero, the panel glows red, VEGA's name is in the goal log.
+1. `1-cover.jpg` — 89:15, RED 2–2 BLUE: the last chance. Down 1–2,
+   VEGA slides in, the ball is on the goal line and still rising, KOVAC
+   is fully stretched with his glove inches short. LAST CHANCE! in red,
+   curfew 00:45, FINAL MINUTE — one kick from the comeback.
+2. `2-play.jpg` — 88:30, RED 2–2 BLUE: BLUE's last chance to retake the
+   lead after RED levelled it at 76:20. HAKIM splits the defence with a
+   through-ball and FROST is one-on-one with MARSH, who has come off his
+   line. Curfew 01:30, FINAL MINUTE.
+3. `3-end.jpg` — full time, RED 3–2 BLUE: the SIREN moment. The curfew
+   hits zero, the panel glows red, and the goal log tells the comeback
+   arc — 41:00 and 58:45 BLUE, 76:20 RED, 89:15 VEGA wins it 3–2.
 
 Play it locally with `node serve.ts`, then open http://localhost:8080.
